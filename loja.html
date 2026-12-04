@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loja | CAFÉ QR® - Qualidade Registrada</title><meta name="description" content="Nossos cafés especiais: Bourbon, Mundo Novo e Microlote."><meta name="theme-color" content="#1B1B1B">
+<meta property="og:type" content="website"><meta property="og:title" content="Loja | CAFÉ QR®"><meta property="og:description" content="Nossos cafés especiais: Bourbon, Mundo Novo e Microlote.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet"></head>
+<body data-page="loja.html"><a class="skip" href="#main">Pular para o conteúdo</a><div id="nav"></div><main id="main">
+<header class="page-head"><div class="container"><p class="kicker">Loja</p><h1>Nossos Cafés</h1><div class="rule mx-auto"></div><p class='mx-auto mb-0' style='max-width:560px;color:#d8cfbf'>Escolha o café, o formato e fale direto com a gente.</p></div></header>
+
+<section><div class="container"><div class="filters text-center mb-5" id="filtros"></div><div class="row g-4 justify-content-center" id="produtos"></div></div></section>
+</main><div id="foot"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/layout.js"></script><script>
+// Edite os produtos aqui (nome, imagem, categoria, tamanhos, preço opcional)
+const PRODUTOS=[
+{n:"Café QR Bourbon Especial",c:"Bourbon",img:"bourbon.svg",d:"Notas de chocolate e caramelo. Torra média.",t:["250g","500g"]},
+{n:"Café QR Mundo Novo",c:"Mundo Novo",img:"mundo-novo.svg",d:"Corpo equilibrado e acidez delicada. Torra média.",t:["250g","500g"]},
+{n:"Microlote Especial",c:"Microlote",img:"microlote.svg",d:"Lote limitado, com página de origem exclusiva.",t:["250g"],lote:"2027-001",badge:"Edição limitada"}];
+const MOAGEM=["Em grãos","Moído"];
+const esc=s=>s.replace(/"/g,"&quot;");
+document.addEventListener("DOMContentLoaded",()=>{
+const cats=["Todos",...new Set(PRODUTOS.map(p=>p.c))];
+filtros.innerHTML=cats.map((c,i)=>`<button class="fchip${i?"":" active"}" data-c="${c}">${c}</button>`).join("");
+produtos.innerHTML=PRODUTOS.map((p,i)=>`<div class="col-md-6 col-lg-4 prod" data-c="${p.c}"><article class="pcard" data-i="${i}">
+<div class="pimg">${p.badge?`<span class="pbadge">${p.badge}</span>`:""}<img src="img/${p.img}" alt="Embalagem ${esc(p.n)}" loading="lazy"></div>
+<div class="p-4"><h2 class="h4">${p.n}</h2><p class="small text-secondary">${p.d}</p>
+<div class="opt" data-k="t">${p.t.map((t,k)=>`<button class="${k?"":"on"}">${t}</button>`).join("")}</div>
+<div class="opt" data-k="m">${MOAGEM.map((t,k)=>`<button class="${k?"":"on"}">${t}</button>`).join("")}</div>
+<div class="d-flex align-items-center gap-3 mt-3"><div class="qty"><button class="mi" aria-label="Menos">−</button><b>1</b><button class="pl" aria-label="Mais">+</button></div>
+<a class="btn btn-ouro flex-grow-1 buy" target="_blank" rel="noopener">Pedir no WhatsApp</a></div>
+${p.lote?`<a class="link-lux mt-3 d-inline-block" href="lote.html?id=${p.lote}">Ver origem do lote</a>`:""}</div></article></div>`).join("");
+const upd=c=>{const p=PRODUTOS[c.dataset.i],g=k=>c.querySelector(`[data-k=${k}] .on`).textContent,q=c.querySelector("b").textContent;
+c.querySelector(".buy").href=wa(`Olá! Quero pedir: ${q}x ${p.n} (${g("t")}, ${g("m")}).`)};
+document.querySelectorAll(".pcard").forEach(c=>{upd(c);
+c.querySelectorAll(".opt button").forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");upd(c)});
+const b=c.querySelector("b");c.querySelector(".pl").onclick=()=>{b.textContent=Math.min(+b.textContent+1,20);upd(c)};
+c.querySelector(".mi").onclick=()=>{b.textContent=Math.max(+b.textContent-1,1);upd(c)}});
+filtros.onclick=e=>{const b=e.target.closest(".fchip");if(!b)return;filtros.querySelectorAll(".fchip").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+document.querySelectorAll(".prod").forEach(el=>el.hidden=b.dataset.c!=="Todos"&&el.dataset.c!==b.dataset.c)};
+});
+</script>
+</body></html>

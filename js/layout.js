@@ -1,6 +1,6 @@
 // Configurações editáveis
 const SITE={nome:'CAFÉ QR®',slogan:'Qualidade Registrada',
-whatsapp:'5500000000000', // DDI+DDD+número
+whatsapp:'5511956946482', // DDI+DDD+número
 instagram:'https://instagram.com/',email:'contato@cafeqr.com.br',
 maps:'https://www.google.com/maps/search/?api=1&query=Campos+Gerais+MG'};
 const PAGES=[['index.html','Início'],['rastreabilidade.html','Rastreabilidade'],['produtor.html','Produtor'],['localizacao.html','Localização'],['loja.html','Loja']];

@@ -13,9 +13,9 @@ document.getElementById('nav').innerHTML=`<nav class="navbar navbar-expand-lg fi
 <div class="collapse navbar-collapse" id="m"><ul class="navbar-nav mx-auto gap-lg-4">${PAGES.slice(0,4).map(([h,t])=>`<li class="nav-item"><a class="nav-link ${h===cur?'active':''}" href="${h}">${t}</a></li>`).join('')}</ul>
 <a class="btn-nav ${cur==='loja.html'?'active':''}" href="loja.html">Comprar café</a></div></div></nav>`;
 document.getElementById('foot').innerHTML=`<footer><div class="container"><div class="row g-4 foot-grid">
-<div class="col-lg-5"><p class="brand fs-3 mb-1" style="color:var(--ouro);letter-spacing:.2em">${SITE.nome}</p><p class="small text-uppercase" style="letter-spacing:.3em">${SITE.slogan}</p><p class="small" style="max-width:340px;opacity:.8">Origem, transparência e rastreabilidade. Cafés especiais do Sul de Minas Gerais, com a história de cada lote registrada.</p></div>
-<div class="col-6 col-lg-3"><h4>Navegação</h4>${PAGES.map(([h,n])=>`<a href="${h}">${n}</a>`).join('')}</div>
-<div class="col-6 col-lg-4"><h4>Contato</h4><a href="${wa('Olá! Gostaria de saber mais sobre o Café QR.')}" target="_blank" rel="noopener">WhatsApp</a><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a><a href="mailto:${SITE.email}">${SITE.email}</a><a href="${SITE.maps}" target="_blank" rel="noopener">Campos Gerais - MG</a></div></div>
+<div class="col-lg-5"><p class="brand fs-3 mb-1" style="color:var(--ouro);letter-spacing:.2em">${SITE.nome}</p><p class="small text-uppercase" style="letter-spacing:.3em">${SITE.slogan}</p><p class="small" style="max-width:340px;opacity:.8">Origem, transparência e rastreabilidade. Cafés do Sul de Minas Gerais, com a história registrada.</p></div>
+<div class="col-6 col-lg-3"><h4>Navegação</h4>${PAGES.filter(([h])=>h!=='rastreabilidade.html'&&h!=='produtor.html').map(([h,n])=>`<a href="${h}">${n}</a>`).join('')}</div>
+<div class="col-6 col-lg-4"><h4>Contato</h4><a href="${wa('Olá! Gostaria de saber mais sobre o Café QR.')}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${SITE.email}">${SITE.email}</a></div></div>
 <div class="copy">© ${new Date().getFullYear()} ${SITE.nome} - Todos os direitos reservados</div></div></footer>`;
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));

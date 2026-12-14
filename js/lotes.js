@@ -11,7 +11,7 @@ const id=new URLSearchParams(location.search).get('id'),l=LOTES[id];
 if(!l){box.innerHTML='<div class="text-center py-5"><h2 class="h3">Lote não encontrado</h2><p>Confira o código impresso na embalagem.</p><a class="btn btn-ouro" href="rastreabilidade.html">Consultar outro lote</a></div>';return}
 document.getElementById('lote-id').textContent='Lote '+id;document.title='Lote '+id+' | CAFÉ QR®';
 const specs=[['Fazenda',l.fazenda],['Variedade',l.variedade],['Colheita',l.colheita],['Secagem',l.secagem],['Nota SCA',l.sca+' pontos'],['GPS',l.lat+', '+l.lng]];
-const jorn=[['Colheita manual',l.colheita],['Secagem',l.secagem],['Beneficiamento','Preparação cuidadosa do lote'],['Torra especial','Desenvolvida para o perfil do lote'],['Embalagem com QR Code','Código exclusivo '+id]];
+const jorn=[['Colheita manual',l.colheita],['Secagem',l.secagem],['Beneficiamento','Preparação cuidadosa do lote'],['Torra','Desenvolvida para o perfil do lote'],['Embalagem com QR Code','Código exclusivo '+id]];
 box.innerHTML=`<div class="row g-4 mb-5">${specs.map(([k,v])=>`<div class="col-6 col-lg-4 reveal"><div class="spec"><small>${k}</small><b>${v}</b></div></div>`).join('')}</div>
 <div class="row g-5 mb-5"><div class="col-lg-6 reveal"><p class="kicker">Perfil sensorial</p><h2 class="h3">Na xícara</h2><div class="rule"></div><div>${l.perfil.map(p=>`<span class="chip">${p}</span>`).join('')}</div>
 <p class="kicker mt-5">A jornada do lote</p><ul class="tl mt-3">${jorn.map(([a,b])=>`<li><b>${a}</b><span class="text-secondary">${b}</span></li>`).join('')}</ul></div>
